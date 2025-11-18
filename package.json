@@ -6,26 +6,25 @@
   "repository": "git@github.com:tentou-tech/evm-core-vault.git",
   "author": "hoanm <mr.nmh175@gmail.com>",
   "license": "MIT",
+  "packageManager": "yarn@4.6.0",
+  "type": "module",
   "devDependencies": {
-    "@nomicfoundation/hardhat-chai-matchers": "^2.0.8",
-    "@nomicfoundation/hardhat-ethers": "^3.0.8",
-    "@nomicfoundation/hardhat-ignition": "^0.15.7",
-    "@nomicfoundation/hardhat-ignition-ethers": "^0.15.7",
-    "@nomicfoundation/hardhat-network-helpers": "^1.0.12",
-    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
-    "@nomicfoundation/hardhat-verify": "^2.0.11",
-    "@openzeppelin/contracts": "^5.1.0",
-    "@typechain/ethers-v6": "^0.5.1",
-    "@typechain/hardhat": "^9.1.0",
-    "chai": "4",
-    "ethers": "^6.13.4",
-    "hardhat": "^2.22.15",
-    "hardhat-deploy": "^0.14.0",
-    "hardhat-gas-reporter": "^2.2.1",
-    "solidity-coverage": "^0.8.13",
-    "typechain": "^8.3.2"
+    "@nomicfoundation/hardhat-ethers": "^4.0.3",
+    "@nomicfoundation/hardhat-ethers-chai-matchers": "^3.0.2",
+    "@nomicfoundation/hardhat-ignition": "^3.0.5",
+    "@nomicfoundation/hardhat-mocha": "^3.0.7",
+    "@nomicfoundation/hardhat-network-helpers": "^3.0.3",
+    "@nomicfoundation/hardhat-typechain": "^3.0.1",
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.8.5",
+    "chai": "^6.2.1",
+    "ethers": "^6.15.0",
+    "hardhat": "^3.0.15",
+    "mocha": "^11.7.5",
+    "typescript": "~5.8.0"
   },
   "dependencies": {
-    "@openzeppelin/hardhat-upgrades": "^3.6.0"
+    "@openzeppelin/contracts": "5.4.0"
   }
 }

@@ -132,5 +132,6 @@ dist
 # Hardhat files
 cache
 artifacts
+types
 
 .secret
