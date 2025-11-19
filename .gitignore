@@ -133,5 +133,6 @@ dist
 cache
 artifacts
 types
+generated
 
 .secret

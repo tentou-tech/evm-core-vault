@@ -7,6 +7,7 @@ import hardhatTypechain from "@nomicfoundation/hardhat-typechain";
 import hardhatMocha from "@nomicfoundation/hardhat-mocha";
 import hardhatEthersChaiMatchers from "@nomicfoundation/hardhat-ethers-chai-matchers";
 import hardhatNetworkHelpers from "@nomicfoundation/hardhat-network-helpers";
+import HardhatDeploy from "hardhat-deploy";
 
 export default defineConfig({
   plugins: [
@@ -15,6 +16,7 @@ export default defineConfig({
     hardhatMocha,
     hardhatEthersChaiMatchers,
     hardhatNetworkHelpers,
+    HardhatDeploy,
   ],
   solidity: {
     version: "0.8.28",
@@ -42,21 +44,34 @@ export default defineConfig({
       type: "http",
       url: "https://rpc.hyperliquid-testnet.xyz/evm",
       chainType: "generic",
+      accounts: [privateKey],
       chainId: 998,
       gasPrice: "auto",
-      accounts: [privateKey],
-      gas: 4000000,
+      gas: 10000000,
       timeout: 120000,
+      gasMultiplier: 1.2,
     },
     mainnet: {
       type: "http",
       url: "https://rpc.hyperliquid.xyz/evm",
       chainType: "generic",
       chainId: 999,
-      gasPrice: "auto",
       accounts: [privateKey],
-      gas: 4000000,
+      gasPrice: "auto",
+      gas: 10000000,
       timeout: 120000,
+      gasMultiplier: 1.2,
+    },
+    aeneidTestnet: {
+      type: "http",
+      url: "https://aeneid.storyrpc.io",
+      chainType: "generic",
+      chainId: 1315,
+      accounts: [privateKey],
+      gasPrice: "auto",
+      gas: 10000000,
+      timeout: 120000,
+      gasMultiplier: 1.2,
     },
   },
 });
