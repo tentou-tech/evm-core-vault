@@ -7,13 +7,14 @@ export default deployScript(
 
     const defaultAdmin = deployer;
     const pauser = deployer;
-    const settlementContract = deployer;
-    const solverAddress = deployer;
+    const withdrawer = "0x46d24c17d765e3a5f4828c87fa7b11e3f732dceb";
+    const settlementContract = "0xDc746A7FF2DaAf182DA82560318F6c1b36d067b1";
+    const signers = ["0x46d24c17d765e3a5f4828c87fa7b11e3f732dceb"];
 
     await deploy("Vault", {
       account: deployer,
       artifact: artifacts.Vault,
-      args: [defaultAdmin, pauser, settlementContract, solverAddress],
+      args: [defaultAdmin, pauser, withdrawer, settlementContract, signers],
     });
   },
 
