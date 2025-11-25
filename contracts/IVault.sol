@@ -12,7 +12,7 @@ interface IVault {
 
     // Events
     event Exchange(
-        bytes indexed orderUid,
+        bytes32 indexed orderUid,
         IERC20 indexed tokenIn,
         uint256 amountIn,
         IERC20 indexed tokenOut,
@@ -24,7 +24,7 @@ interface IVault {
 
     // Main functions
     function exchange(
-        bytes calldata orderUid,
+        bytes32 orderUid,
         IERC20 tokenIn,
         uint256 amountIn,
         IERC20 tokenOut,

@@ -24,7 +24,7 @@ contract Vault is IVault, Pausable, AccessControl, ReentrancyGuard {
 
     uint32 public numberOfSigners;
 
-    mapping(bytes => mapping(bytes => bool)) public usedSignatures;
+    mapping(bytes32 => mapping(bytes => bool)) public usedSignatures;
 
     constructor(
         address defaultAdmin,
@@ -55,7 +55,7 @@ contract Vault is IVault, Pausable, AccessControl, ReentrancyGuard {
     }
 
     function exchange(
-        bytes calldata orderUid,
+        bytes32 orderUid,
         IERC20 tokenIn,
         uint256 amountIn,
         IERC20 tokenOut,
@@ -105,7 +105,7 @@ contract Vault is IVault, Pausable, AccessControl, ReentrancyGuard {
     }
 
     function _validateSignatures(
-        bytes calldata orderUid,
+        bytes32 orderUid,
         IERC20 tokenIn,
         uint256 amountIn,
         IERC20 tokenOut,
@@ -145,12 +145,10 @@ contract Vault is IVault, Pausable, AccessControl, ReentrancyGuard {
             // mark the signature as used
             usedSignatures[orderUid][signatures[i]] = true;
 
+            bytes32 digest = MessageHashUtils.toEthSignedMessageHash(message);
+
             // validate the signature
-            if (
-                !SignatureChecker.isValidSignatureNow(
-                    signers[i], MessageHashUtils.toEthSignedMessageHash(message), signatures[i]
-                )
-            ) {
+            if (!SignatureChecker.isValidSignatureNow(signers[i], digest, signatures[i])) {
                 revert InvalidSignature();
             }
         }
